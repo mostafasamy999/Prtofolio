@@ -7,9 +7,9 @@ Personal portfolio and standalone interactive HTML prototypes hosted via GitHub 
 | Page | Description | Live URL |
 | --- | --- | --- |
 | **Portfolio** | Main portfolio website | https://mostafasamy999.github.io/Prtofolio/ |
-| **Sahih Azkar — 3-Paradigm Prototype Studio** | Three distinct UI/UX paradigms + live 7-module offline domain engine & edge-case lab | https://mostafasamy999.github.io/Prtofolio/pages/sahih-azkar-paradigms.html |
 | **Sahih Azkar App Prototype** | Interactive app & architecture prototype | https://mostafasamy999.github.io/Prtofolio/pages/azkar-app-prototype.html |
 | **Sahih Azkar Interactive Prototype Studio (Specs 001–005)** | Flutter-matched interactive HTML prototype studio | https://mostafasamy999.github.io/Prtofolio/pages/sahih-azkar-studio.html |
+| **Sahih Azkar — 3-Paradigm Prototype Studio** | Three distinct UI/UX paradigms + live 7-module offline domain engine & edge-case lab | https://mostafasamy999.github.io/Prtofolio/pages/sahih-azkar-paradigms.html |
 
 ---
 
