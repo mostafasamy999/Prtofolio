@@ -99,6 +99,31 @@
     .tab-strip::-webkit-scrollbar {
       height: 4px;
     }
+    @keyframes spinDot {
+      0%, 80%, 100% { transform: scale(0.35); opacity: 0.35; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .spinkit-circle {
+      position: relative;
+      width: 56px;
+      height: 56px;
+    }
+    .spinkit-circle span {
+      position: absolute;
+      inset: 0;
+      transform: rotate(calc(var(--i) * 30deg));
+    }
+    .spinkit-circle span::before {
+      content: "";
+      display: block;
+      width: 9px;
+      height: 9px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background: #00695C;
+      animation: spinDot 1.2s infinite ease-in-out both;
+      animation-delay: calc(var(--i) * -0.1s);
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -127,6 +152,7 @@
       <!-- Quick Scenario Strip -->
       <div class="tab-strip flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 text-xs">
         <span class="text-[var(--muted-foreground)] font-semibold shrink-0">Quick Demos:</span>
+        <button onclick="openScreen('splash',{},false)" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">✨ Splash (3s)</button>
         <button onclick="openScreen('home')" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">🏠 Home Grid</button>
         <button onclick="demoZikerMoshaf()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">📖 Ziker + (1) Ref + Moshaf</button>
         <button onclick="demoBookWithVolumes()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">📚 Book WITH مجلدات</button>
@@ -584,7 +610,8 @@ function getTypeTitle(type) {
 
 const state = {
   history: [],
-  current: { name: 'home', params: {} },
+  current: { name: 'splash', params: {} },
+  splashTimer: null,
   fontSizeKey: 'medium', // small=17, medium=19, large=22
   inspectorTab: 'blueprint',
   // Ziker state
@@ -934,14 +961,25 @@ function formatHighlightedSnippet(res) {
 // 6. NAVIGATION & SCREEN RENDERING
 // ============================================================================
 
+function stopSplashTimer() {
+  if (state.splashTimer) { clearTimeout(state.splashTimer); state.splashTimer = null; }
+}
 function openScreen(name, params = {}, pushHistory = true) {
   stopPlayerTimer();
+  stopSplashTimer();
   closeSheet();
-  if (pushHistory && state.current && (state.current.name !== name || JSON.stringify(state.current.params) !== JSON.stringify(params))) {
+  if (pushHistory && state.current && state.current.name !== 'splash' && (state.current.name !== name || JSON.stringify(state.current.params) !== JSON.stringify(params))) {
     state.history.push(state.current);
   }
   state.current = { name, params };
   renderAll();
+  if (name === 'splash') {
+    state.splashTimer = setTimeout(() => {
+      if (state.current.name === 'splash') {
+        openScreen('home', {}, false);
+      }
+    }, 3000);
+  }
 }
 function goBack() {
   stopPlayerTimer();
@@ -979,6 +1017,12 @@ function updateStatusBar() {
 
 function renderAppBar() {
   const { name, params } = state.current;
+  const appBar = document.getElementById('app-bar');
+  if (name === 'splash') {
+    appBar.classList.add('hidden');
+    return;
+  }
+  appBar.classList.remove('hidden');
   const leading = document.getElementById('appbar-leading');
   const title = document.getElementById('appbar-title');
   const subtitle = document.getElementById('appbar-subtitle');
@@ -1048,7 +1092,8 @@ function renderAppBar() {
 function renderScreen() {
   const { name, params } = state.current;
   const body = document.getElementById('phone-body');
-  if (name === 'home') body.innerHTML = viewHome();
+  if (name === 'splash') body.innerHTML = viewSplash();
+  else if (name === 'home') body.innerHTML = viewHome();
   else if (name === 'categoryList') body.innerHTML = viewCategoryList(params.type);
   else if (name === 'ziker') body.innerHTML = viewZiker(params);
   else if (name === 'quran') body.innerHTML = viewQuran(params.references);
@@ -1065,6 +1110,35 @@ function renderScreen() {
 }
 
 // --- Screen Views ---
+
+function viewSplash() {
+  const dots = Array.from({ length: 12 }, (_, i) => `<span style="--i:${i}"></span>`).join('');
+  return `
+    <div onclick="openScreen('home',{},false)" class="h-full bg-white flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none relative">
+      <!-- ClipOval App Launcher Emblem -->
+      <div class="w-56 h-56 rounded-full bg-gradient-to-br from-[#009688] via-[#00695C] to-[#004D40] shadow-xl flex flex-col items-center justify-center border-[6px] border-[#FFB74D]/80 relative overflow-hidden">
+        <div class="absolute inset-2 rounded-full border border-white/25"></div>
+        <div class="text-4xl mb-2">🕌</div>
+        <div class="arabic-prose text-3xl font-bold text-white tracking-wide">صحيح الأذكار</div>
+        <div class="text-[11px] text-[#FFB74D] mt-1 font-semibold">واحة الذاكرين</div>
+      </div>
+
+      <!-- Author Attribution (matches SplashScreen.dart) -->
+      <div class="mt-10 arabic-prose text-2xl font-bold text-[#00695C] leading-relaxed">
+        لفضيلة الدكتور / وليد الرفاعي
+      </div>
+
+      <!-- SpinKitCircle Loader -->
+      <div class="mt-6 spinkit-circle" aria-label="جاري التحميل">
+        ${dots}
+      </div>
+
+      <div class="absolute bottom-5 text-[11px] text-gray-400">
+        ينتقل تلقائياً خلال ٣ ثوانٍ • اضغط للتخطي
+      </div>
+    </div>
+  `;
+}
 
 function viewHome() {
   const cards = [
@@ -1981,6 +2055,21 @@ function viewWill() {
 // ============================================================================
 
 const SCREEN_BLUEPRINTS = {
+  splash: {
+    badge: 'Spec 001 — Launch Flow',
+    title: 'SplashScreen (3s Timer → CategoryScreen)',
+    points: [
+      'Matches <code>features/ziker/presentation/pages/SplashScreen.dart</code>: white full-screen canvas (no AppBar).',
+      'Displays circular app emblem (<code>ClipOval</code> of <code>assets/images/ic_launcher.png</code> at 80% screen width), author attribution in <code>alfont</code> (<code>لفضيلة الدكتور / وليد الرفاعي</code>), and <code>SpinKitCircle</code> loader in <code>AppColors.primary</code>.',
+      'Triggers <code>Timer(Duration(seconds: 3))</code> → <code>Navigator.pushReplacement</code> to <code>CategoryScreen</code> while <code>AzkarBloc</code> and <code>SettingBloc</code> preload in the background.'
+    ],
+    json: {
+      file: 'lib/features/ziker/presentation/pages/SplashScreen.dart',
+      duration_sec: 3,
+      preload_blocs: ['AzkarBloc..add(GetAllAzkarTitlesEvent())', 'SettingBloc..add(GetOldSettingEvent())'],
+      next_screen: 'CategoryScreen'
+    }
+  },
   home: {
     badge: 'Spec 001 — Baseline',
     title: 'Home Grid & Modular Feature Architecture',
@@ -2288,8 +2377,8 @@ setInterval(() => {
   }
 }, 1000);
 
-// Initial render
-renderAll();
+// Initial launch on SplashScreen (auto-navigates to Home after 3s)
+openScreen('splash', {}, false);
 </script>
 </body>
 </html>
