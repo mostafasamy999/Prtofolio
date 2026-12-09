@@ -10,6 +10,8 @@ Personal portfolio and standalone interactive HTML prototypes hosted via GitHub 
 | **Sahih Azkar App Prototype** | Interactive app & architecture prototype | https://mostafasamy999.github.io/Prtofolio/pages/azkar-app-prototype.html |
 | **Sahih Azkar Interactive Prototype Studio (Specs 001–005)** | Flutter-matched interactive HTML prototype studio | https://mostafasamy999.github.io/Prtofolio/pages/sahih-azkar-studio.html |
 | **Sahih Azkar — 3-Paradigm Prototype Studio** | Three distinct UI/UX paradigms + live 7-module offline domain engine & edge-case lab | https://mostafasamy999.github.io/Prtofolio/pages/sahih-azkar-paradigms.html |
+| **Sahih Azkar — Living App Prototype** | Full phone-frame app (all modules) with time-aware home, real engines & simulation lab | https://mostafasamy999.github.io/Prtofolio/pages/sahih-azkar-living-app.html |
+| **Sahih Azkar — App Prototypes** | Collection of Sahih Azkar app screen prototypes | https://mostafasamy999.github.io/Prtofolio/pages/sahih-azkar-app-prototypes.html |
 
 ---
 
@@ -51,6 +53,42 @@ Use the companion **Domain Engine & Edge-Case Lab** panel to test:
 
 ---
 
+## Sahih Azkar (صحيح الأذكار) — Living App Prototype
+
+**File:** `pages/sahih-azkar-living-app.html`  
+**Content Attribution:** Sheikh Dr. Waleed bin Ameen Al-Rifaee (الشيخ د. وليد بن أمين الرفاعي)
+
+A high-fidelity, clickable **iPhone-frame app** covering every module of the spec, with a desktop **Simulation Lab** side panel for demoing edge cases. Self-contained (inline CSS/JS), RTL, Eastern Arabic numerals, light & night themes.
+
+### Navigation Model
+Bottom tabs: **اليوم** (Today) · **الأذكار** (Azkar) · **المسبحة** (Mesbaha) · **المكتبة** (Library) · **المزيد** (More), plus global search from any header.
+
+### Screens
+| Screen | Highlights |
+| --- | --- |
+| **Today (time-aware home)** | Live next-prayer countdown hero with day strip, contextual "Now" Azkar card (morning / evening / sleep chosen from real prayer times), today's Sunnah fast + next occasion, daily Azkar timeline with progress, continue-listening card, module grid, automatic Hajj card on 8–13 Dhul-Hijjah |
+| **Azkar library** | 4 collections from one master catalog (Daily 43 · Salawat 11 · Omra 32 · Hajj 37 by topic-ID partition), counter/reading chips, `isImportant` badges, shared-travel tags, surah chips |
+| **Hajj & Omra journey** | Chronological ritual timeline (before travel → Ihram → 8, 9, 10, 11–13 Dhul-Hijjah → return), pillar milestones in gold, "today" marker driven by the Hijri date |
+| **Zikr reader** | Title/body split (`hasTitle`), tappable `(n)` footnotes → bottom sheet, collapsible takhreej, targeted Quran blocks with standalone Basmala rule, progress ring counter, Arabic count words, auto-advance, completion state, reading-scale toggle |
+| **Mesbaha** | Big eyes-free bead, 33 / 100 / ∞ targets, rounds, phrase picker, sound/haptic toggles, Space/Enter key support |
+| **Books & lessons** | Optional-volume branching (`Book → Volumes → Sessions` vs `Book → Sessions`), media chips, PDF link, offline cache banner |
+| **Session player** | Audio waveform / video stage, mutually-exclusive audio⇄video switch, seek, −10s / +15s, 1×–2× speed, prev/next in sequence, buffering, retryable offline error, mini-player, notes with footnotes + Quran refs |
+| **Unified search** | Real `normalizeWithMap` Arabic folding, diacritic-safe highlights, All / Azkar / Books scopes, 7-level ranking groups, title-suppresses-body dedup, `-40/+100` snippets, graceful offline degradation, deep links to exact Hadith/Session |
+| **Prayer times** | Offline astronomical calculation stored as UTC + location offset, dial countdown, post-Isha → tomorrow's real Fajr, clock-drift banner, override badge |
+| **Prayer overrides** | Authority (Egypt, Umm al-Qura, MWL, ISNA, Karachi), Asr method, DST Auto/Summer/Winter, per-prayer −30…+30 min |
+| **Calendar** | Hijri-first / Gregorian-first grids (Umm al-Qura via `Intl`), occasion & fasting dots, day details with Hajj deep-links, ±2 moon-sighting offset, bidirectional converter with impossible-date validation, upcoming list |
+| **Settings / Will / About** | Shared reading scale with live preview, feedback toggles, 4 reminder schedules, shared Hijri offset; scalable Islamic will; author page |
+
+### Simulation Lab (desktop side panel)
+- **Screen jumps** to every screen above
+- **Device clock drift:** `+17m`, `−45m`, `−1 day` → triggers `TimeSyncService` warning while countdowns stay correct
+- **Time of day / simulated date:** pre-Fajr, morning, midday, night; 8 Dhul-Hijjah (Tarwiyah), 27 Ramadan, a White Day
+- **Offline**, **Books not cached**, and **Night theme** toggles
+
+> Sample Azkar/Book texts are placeholders with real, well-known references; replace them with the authored content of *Sahih Azkar*.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -59,6 +97,8 @@ Prtofolio/
 ├── README.md                            # Project overview and prototype documentation
 └── pages/
     ├── sahih-azkar-paradigms.html       # 3-paradigm Sahih Azkar prototype studio + domain lab
+    ├── sahih-azkar-living-app.html      # Living phone-frame app prototype + simulation lab
+    ├── sahih-azkar-app-prototypes.html  # Sahih Azkar app prototypes collection
     ├── azkar-app-prototype.html         # Sahih Azkar app & architecture prototype
     └── sahih-azkar-studio.html          # Sahih Azkar prototype studio (Specs 001–005)
 ```
